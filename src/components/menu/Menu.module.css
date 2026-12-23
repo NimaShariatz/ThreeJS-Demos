@@ -5,6 +5,8 @@
   right: 5px;
   z-index: 2;
   gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 400px;
 }
 
 .menuContainer a{
@@ -14,7 +16,7 @@
   padding: .25rem .75rem;
   border-radius: 15px;
     box-shadow: inset 0 0 10px 1px rgba(0, 0, 0, 0.148);
-
+  font-size: .75rem;
 
   &:active{
     background-color: aliceblue;

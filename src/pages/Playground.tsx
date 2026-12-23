@@ -4,7 +4,7 @@ import { Canvas } from '@react-three/fiber'
 import Menu from "../components/menu/Menu"
 import { Perf } from "r3f-webgpu-perf";
 
-function Home(){
+function Playground(){
   return(
     <div className={styles.CanvasContainer}>
       <Menu/>
@@ -23,4 +23,4 @@ function Home(){
   )
 }
 
-export default Home
+export default Playground

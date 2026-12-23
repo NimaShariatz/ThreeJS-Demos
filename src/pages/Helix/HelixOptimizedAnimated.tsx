@@ -1,4 +1,4 @@
-import styles from "../Home.module.css"
+import styles from "../Base.module.css"
 import { Canvas, useThree, useFrame } from '@react-three/fiber'
 import Menu from "../../components/menu/Menu"
 import { rodList } from "../../constants"
@@ -60,7 +60,7 @@ function Scene() {
   return (
     <>
       <ambientLight intensity={2} color={"#fff"}/>
-      <pointLight ref={pointLightHelper} color={"#ffffff"} intensity={5} position={[-2, 0, 5]}/>
+      <pointLight ref={pointLightHelper} color={"#ffffff"} intensity={5} position={[-2, 0, 5]}/> {/* we keep the light out of the group so it does NOT rotate with the helix */}
 
       <group ref={rodGroup} position={[0, 0, 0]}>
         <Instances limit={rodList.length}>

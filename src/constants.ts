@@ -80,3 +80,10 @@ export const rodList = [
   { id: 69, position: [11.36, 0, 0], rotation: [THREE.MathUtils.degToRad(90 - 68 * DEG_STEP), 0, 0], arg_values: [0.13, 0.13, 3], color: "#BFB4B2" },
   { id: 70, position: [11.63, 0, 0], rotation: [THREE.MathUtils.degToRad(90 - 69 * DEG_STEP), 0, 0], arg_values: [0.13, 0.13, 3], color: "#BEB4B2" },
 ]
+
+
+
+import MountainsGLB from "./assets/mountains.glb"
+
+export {MountainsGLB}
+

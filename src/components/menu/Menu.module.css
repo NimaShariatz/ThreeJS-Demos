@@ -1,0 +1,22 @@
+.menuContainer{
+  display: flex;
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  z-index: 2;
+  gap: 1rem;
+}
+
+.menuContainer a{
+  color: black;
+  font-weight: 700;
+  background-color: var(--yellow);
+  padding: .25rem .75rem;
+  border-radius: 15px;
+    box-shadow: inset 0 0 10px 1px rgba(0, 0, 0, 0.148);
+
+
+  &:active{
+    background-color: aliceblue;
+  }
+}

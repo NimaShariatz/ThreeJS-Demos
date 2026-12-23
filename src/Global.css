@@ -1,5 +1,5 @@
 :root {
-
+  --yellow: #FABA4D;
 }
 * {
   box-sizing: border-box;
@@ -23,7 +23,6 @@ body {
   font-family: 'Playpen Sans', Arial;
   color: #e4eaf5;
   font-size: 16px;
-  background-color: #0D0F22;
 }
 
 h1{

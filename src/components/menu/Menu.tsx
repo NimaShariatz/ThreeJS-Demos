@@ -1,0 +1,18 @@
+import { Link } from "react-router"
+import styles from "./Menu.module.css"
+
+
+
+
+function Menu(){
+  return(
+    <>
+      <div className={styles.menuContainer}>
+        <Link to="/">Playground</Link>
+        <Link to="/Helix">Helix</Link>
+        <Link to="/HelixOptimizedAnimated">Helix Optimized & Animated</Link>
+      </div>
+    </>
+  )
+}
+export default Menu

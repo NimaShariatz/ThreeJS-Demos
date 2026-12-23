@@ -1,4 +1,4 @@
-import styles from "./Home.module.css"
+import styles from "./Base.module.css"
 import { OrbitControls } from "@react-three/drei"
 import { Canvas } from '@react-three/fiber'
 import Menu from "../components/menu/Menu"

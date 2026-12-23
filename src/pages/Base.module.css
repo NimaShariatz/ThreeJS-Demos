@@ -3,3 +3,17 @@
   height: 100%;
   position: relative;
 }
+
+.HtmlClass{
+  background-color: rgba(0, 0, 0, 0.2);
+  white-space: nowrap;/* no new lines*/
+  display: inline-block;
+  padding: 1rem .5rem;
+  border-radius: 10px;
+  backdrop-filter: blur(15px);
+  
+}
+
+.HtmlClass p{
+  color: greenyellow;
+}

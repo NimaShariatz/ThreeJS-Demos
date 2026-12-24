@@ -8,5 +8,5 @@
 - yarn add -D gh-pages
 - base: '/ThreeJS-Demos/',
 - add <HashRouter> to main.tsx
-- "deploy": "yarn build && gh-pages -d dist",
+- "deploy": "yarn build && copy dist\\index.html dist\\404.html && gh-pages -d dist",
 - yarn deploy

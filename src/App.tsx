@@ -5,6 +5,7 @@ import Playground from "./pages/Playground";
 import HelixOptimizedAnimated from "./pages/Helix/HelixOptimizedAnimated";
 import Helix from "./pages/Helix/Helix";
 import Mountains from "./pages/Mountains/Mountains";
+import BicycleCube from "./pages/Bicycle&Cube/Bicycle&Cube";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
       <Route path="/Helix" element={ <Helix/> }/>
       <Route path="/HelixOptimizedAnimated" element={ <HelixOptimizedAnimated/> }/>
       <Route path="/Mountains" element={ <Mountains/>}/>
+      <Route path="/Bicycle&Cube" element={ <BicycleCube/>}/>
     </Routes>
   )}
 

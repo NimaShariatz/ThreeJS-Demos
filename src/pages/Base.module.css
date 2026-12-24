@@ -8,7 +8,7 @@
   background-color: rgba(0, 0, 0, 0.2);
   white-space: nowrap;/* no new lines*/
   display: inline-block;
-  padding: 1rem .5rem;
+  padding: 1rem .75rem;
   border-radius: 10px;
   backdrop-filter: blur(15px);
   
@@ -16,4 +16,8 @@
 
 .HtmlClass p{
   color: greenyellow;
+}
+
+.HtmlClass h6{
+  padding-bottom: 1rem;
 }

@@ -122,14 +122,14 @@ function Scene(){
         position={[-5, 2, 15]}
         className={styles.HtmlClass}
         center
-        distanceFactor={5} // tells drei to scale the HTML according to its distance from the camera
+        distanceFactor = {5} // tells drei to scale the HTML according to its distance from the camera
         occlude={ [ mountainsRef ] } //text dissappears when covered by this object (mountains)
       >
         <h6>These are some text that appear in a 3D environment.</h6>
         <p>
           This whole thing is basically a 3D div tag. You can do whatever you like to it.
           <br/>
-          The elemet will always face the camera
+          The tag will always face the camera
         </p>
 
       </Html>

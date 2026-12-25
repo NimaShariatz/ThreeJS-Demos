@@ -13,6 +13,7 @@ function Menu(){
         <Link to="/HelixOptimizedAnimated">Helix Optimized & Animated</Link>
         <Link to="/Mountains">Mountains</Link>
         <Link to="/Bicycle&Cube">Bicycle & Cube</Link>
+        <Link to="/ExamplePageSetup">Example Page</Link>
       </div>
     </>
   )

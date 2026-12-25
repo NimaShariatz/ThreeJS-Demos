@@ -120,7 +120,7 @@ function Scene(){
       />
       <Html
         position={[-5, 2, 15]}
-        className={styles.HtmlClass}
+        className={styles.HtmlClassMountain}
         center
         distanceFactor = {5} // tells drei to scale the HTML according to its distance from the camera
         occlude={ [ mountainsRef ] } //text dissappears when covered by this object (mountains)

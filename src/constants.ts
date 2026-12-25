@@ -84,6 +84,7 @@ export const rodList = [
 
 
 import MountainsGLB from "./assets/mountains.glb"
+import BicycleGLB from "./assets/bicycle.glb"
 
-export {MountainsGLB}
+export {MountainsGLB, BicycleGLB}
 

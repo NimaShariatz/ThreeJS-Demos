@@ -9,6 +9,15 @@ import * as THREE from 'three'
 import { useHelper } from "@react-three/drei"
 import { Instances, Instance } from "@react-three/drei"
 
+/*
+  --FILE SUMMARY--
+  - how to optimize ThreeJS created shapes to cut down on "DRAW CALLS" metric by using <Instances/>
+  - how to use GSAP to animate the camera movement and rotation
+*/
+
+
+
+
 function HelixOptimizedAnimated(){
   return(
     <div className={styles.CanvasContainer}>

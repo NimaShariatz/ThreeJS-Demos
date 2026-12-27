@@ -7,11 +7,13 @@ import Helix from "./pages/Helix/Helix";
 import Mountains from "./pages/Mountains/Mountains";
 import BicycleCube from "./pages/Bicycle&Cube/Bicycle&Cube";
 import ExamplePageSetup from "./pages/ExamplePageSetup/ExamplePageSetup";
+import TutorialModel from "./pages/TutorialModel/TutorialModel";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={ <Playground/> }/>
+      <Route path="/TutorialModel" element={ <TutorialModel/> }/>
       <Route path="/Helix" element={ <Helix/> }/>
       <Route path="/HelixOptimizedAnimated" element={ <HelixOptimizedAnimated/> }/>
       <Route path="/Mountains" element={ <Mountains/>}/>

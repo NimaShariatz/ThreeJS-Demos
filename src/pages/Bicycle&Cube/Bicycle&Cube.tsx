@@ -8,6 +8,40 @@ import { OrbitControls, useGLTF, useHelper } from "@react-three/drei"
 import { BicycleGLB } from "../../constants";
 import { Float } from "@react-three/drei";
 
+/*
+  --FILE SUMMARY--
+  - how to change the material of blender objects yet again
+  - how to make both blender and ThreeJS objects clickable
+  - how to have HTML content go on top of the <Canvas/>
+  - how to make things dissappear on click (use 'visible' prop, avoid conditional rendering)
+*/
+
+
+
+/* -- Conditional Rendering --
+
+  const [showObject, setshowObject] = useState(false);
+
+  return (
+    
+    {showObject && 
+      <primitive ... />
+    }
+    {!showObject && 
+      <primitive ... />
+    }
+  )
+
+  The benefit is that it saves on memory(RAM/VRAM). If you are conditionally rendering a whole component, then it would also stop
+  firing the useFrame() in it as well. However there is a sudden fps drop because the CPU has to garbage collect, recompile shaders (for lights), and pass heavy 
+  geometry/texture data back across the bridge to the GPU. Removing lights via conditional rendering is also very expensive, again causing a recompile.
+  In other words: avoid conditional rendering unless it's absolutely necassary (which for our low poly stuff, should not be).
+  
+  Stick to using "visible" or just moving objects out of view. Remember: if the camera doesn't see it, its not being rendered.
+*/
+
+
+
 function BicycleCube(){
   const [showPopup, setShowPopup] = useState(false);
 
@@ -72,7 +106,7 @@ function Scene({ setShowPopup }: { setShowPopup: (value: boolean) => void }){
         <Float floatingRange={[0, 0.12]} rotationIntensity={0} speed={5} onClick={ () => setVisibility(!visibility)}>
           <mesh
             position={[0, 0, -0]}
-            visible={visibility}
+            visible={visibility} // Use visibility, or an opacity animation -> 0 to make things dissappear. Avoid conditional rendering where possible.
             onPointerOver={() => (document.body.style.cursor = "pointer")}
             onPointerOut={() => (document.body.style.cursor = "auto")}
           >
@@ -82,7 +116,7 @@ function Scene({ setShowPopup }: { setShowPopup: (value: boolean) => void }){
 
           <mesh
             position={[-3, 0, 0]}
-            visible={!visibility}
+            visible={!visibility} // Use visibility, or an opacity animation -> 0 to make things dissappear. Avoid conditional rendering where possible.
             onClick={ () => setVisibility(!visibility)}
             onPointerOver={() => (document.body.style.cursor = "pointer")}
             onPointerOut={() => (document.body.style.cursor = "auto")}
@@ -92,11 +126,12 @@ function Scene({ setShowPopup }: { setShowPopup: (value: boolean) => void }){
           </mesh>
         </Float>
       </group>
-
-
-      
     </group>
   )
 }
+
+
+
+
 
 export default BicycleCube

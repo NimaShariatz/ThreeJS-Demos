@@ -82,10 +82,12 @@ export const rodList = [
 ]
 
 
-
+import TutorialModelGLB from "./assets/Day1_013.glb"
+import TutorialModelOptimized from './assets/Day1_013_final_optimized.glb'
 import MountainsGLB from "./assets/mountains.glb"
 import BicycleGLB from "./assets/bicycle.glb"
 import ParkGLB from "./assets/SectionOne.glb"
 
-export {MountainsGLB, BicycleGLB, ParkGLB}
+
+export {MountainsGLB, TutorialModelOptimized, BicycleGLB, ParkGLB, TutorialModelGLB}
 

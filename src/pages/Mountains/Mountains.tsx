@@ -9,11 +9,19 @@ import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import gsap from 'gsap'
 
+/*
+  --FILE SUMMARY--
+  - how to change the default rendering material of Blender objects (meshStandard) into something else
+  - how to use GSAP to animate the camera and change the colors of both background and objects
+  - How to inject text into a 3D environment
+*/
+
+
 function Mountains(){
   return(
     <div className={styles.CanvasContainer}>
       <Menu/>
-      <Canvas camera={{ position: [0, 0, 0], rotation: [0, 0, 0], fov: 40, near: 0.1, far: 110 }}>
+      <Canvas camera={{ position: [0, 0, 0], rotation: [0, 0, 0], fov: 40, near: 0.1, far: 110 }}> {/* try adding 'flat' as a prop to Canvas. Boldens meshBasic objects, but flattens any other colors of other materials */}
         <color args={['#e9dbc3']} attach="background" /> {/* sets background color */}
         <Perf position="top-left" showVRAM/>
         <Scene/>
@@ -29,6 +37,7 @@ function Scene(){
   const mountainsRef = useRef<THREE.Object3D>(null!)
   const { camera, scene } = useThree();
 
+  /* useEffect triggered on startup */
   useEffect(() => {
     mountains.scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {
@@ -37,6 +46,7 @@ function Scene(){
         child.material = new THREE.MeshBasicMaterial({
           color: original.color,
           map: original.map,
+          // if the rest of the params are not given, default values are used. Which is fine.
           // vertexColors: original.vertexColors,
           // transparent: original.transparent,
           // opacity: original.opacity,

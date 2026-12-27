@@ -7,6 +7,17 @@ import { useRef } from "react"
 import * as THREE from 'three'
 import { OrbitControls, useHelper } from "@react-three/drei"
 
+
+
+/*
+  --FILE SUMMARY--
+  - how to create basic shapes with ThreeJS and define their material
+  - rendering large list of content with a 'For' loop
+  - using useFrame() for animating objects on every frame
+*/
+
+
+
 function Helix(){
   return(
     <div className={styles.CanvasContainer}>

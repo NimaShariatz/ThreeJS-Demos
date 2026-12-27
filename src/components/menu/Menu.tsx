@@ -9,6 +9,7 @@ function Menu(){
     <>
       <div className={styles.menuContainer}>
         <Link to="/">Playground</Link>
+        <Link to="/TutorialModel">Tutorial Model</Link>
         <Link to="/Helix">Helix</Link>
         <Link to="/HelixOptimizedAnimated">Helix Optimized & Animated</Link>
         <Link to="/Mountains">Mountains</Link>

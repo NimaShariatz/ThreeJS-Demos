@@ -22,11 +22,14 @@ function Scene(){
   const park = useGLTF(ParkGLB)
 
     const spheres: { position: [number, number, number]; scale: number; color: string; positionMultiplier: [number, number, number]; resetYPoint: number }[] = [
-      { position: [0.25, 2.4, 0], scale: 1, color: "#a9698a", positionMultiplier: [0.05, 0.8, 0.7], resetYPoint: 20},
-      { position: [0.25, 2.4, 0], scale: 1.5, color: "#a9698a", positionMultiplier: [0.05, 1, 0.7], resetYPoint: 20},
-      { position: [0.25, 2.4, 0], scale: 1.85, color: "#a9698a", positionMultiplier: [0.05, 1, 1], resetYPoint: 20},
-      { position: [0.25, 2.4, 0], scale: .9, color: "#a9698a", positionMultiplier: [0.1, 0.9, 0.9], resetYPoint: 20},
-      { position: [0.25, 2.4, 0], scale: 1.5, color: "#a9698a", positionMultiplier: [0.05, 0.8, 0.7], resetYPoint: 20},
+      { position: [0.25, 2.4, 0], scale: .8, color: "#e7d560", positionMultiplier: [0.05, 0.6, -0.6], resetYPoint: 12},
+      { position: [0.25, 2.4, 0], scale: .6, color: "#e7d560", positionMultiplier: [0.07, 0.4, -0.6], resetYPoint: 12},
+      { position: [-0.6, 2.2, 0], scale: .6, color: "#f39b4d", positionMultiplier: [0.05, 0.45, -0.6], resetYPoint: 12},
+      { position: [-0.6, 2.2, 0], scale: .5, color: "#f39b4d", positionMultiplier: [0.03, 0.38, -0.6], resetYPoint: 12},
+      { position: [1, 2.2, -1.1], scale: .5, color: "#a9698a", positionMultiplier: [0.03, 0.48, -0.6], resetYPoint: 12},
+      { position: [1, 2.2, -1.1], scale: .5, color: "#a9698a", positionMultiplier: [0.04, 0.6, -0.65], resetYPoint: 12},
+      { position: [1.5, 1.5, -0.95], scale: .5, color: "#ff364e", positionMultiplier: [0.05, 0.6, -0.6], resetYPoint: 12},
+
     ]
 
 
@@ -52,8 +55,9 @@ function Scene(){
       />
       <Cubes position={[0, 3, -3]} rotation={180} scaleFactor={.8}/>
       <Cubes position={[1, 3, -4]} scaleFactor={.9}/>
-      <Cubes position={[0, 4, -2]} rotation={180} scaleFactor={1}/>
-      <Cubes position={[0, 4, -2]} scaleFactor={.7}/>
+      <Cubes position={[-1, 4, -2]} rotation={180} scaleFactor={1}/>
+      <Cubes position={[0.5, 4, -2]} scaleFactor={.7}/>
+      <Cubes position={[2, 3, -2]} scaleFactor={.7}/>
       <Cubes position={[1.5, 3, -2]} scaleFactor={1}/>
 
     <Instances limit={spheres.length}>
@@ -72,13 +76,46 @@ function Scene(){
     </Instances>
 
       <ambientLight intensity={.6} color={"#ffeccd"}/>
-      <pointLight color={"#ffde6f"} intensity={.8} position={[-0.25, 1.2, 0.8]}/>
-      <pointLight color={"#ffde6f"} intensity={.8} position={[-.75, 1.2, 0.8]}/>
+      <pointLight color={"#ffde6f"} intensity={.7} position={[-0.25, 1.2, 0.8]}/>
+      <pointLight color={"#ffde6f"} intensity={.7} position={[-.75, 1.2, 0.8]}/>
       <pointLight color={"#ffde6f"} intensity={4} position={[2, 2.5, 0]}/>
       <pointLight color={"#ffde6f"} intensity={.5} position={[.39, 0.72, .14]} decay={0.75}/>
     </group>
   )
 }
+
+
+type CubesProps = {
+  position: [number, number, number]
+  scaleFactor: number
+  rotation?: number
+}
+
+function Cubes({ position, scaleFactor, rotation = 0 }: CubesProps) {
+  
+  const cubes: { position: [number, number, number]; scale: number }[] = [
+    { position: [0, 4, 0], scale: 1 },
+    { position: [.25, 4, 0], scale: 1.5 },
+    { position: [-.4, 4, 0], scale: 1.85 },
+    { position: [-.4, 4, .25], scale: .9 },
+    { position: [0, 4.25, -.25], scale: 1.5 },
+  ]
+
+  return (
+    <Float floatingRange={[0, 0.15]} rotationIntensity={0} speed={6}>
+    <group position={position} scale={scaleFactor} rotation={[0, THREE.MathUtils.degToRad(rotation), 0]}>
+      <Instances>
+        <boxGeometry args={[.25, .25, .25]} /> {/* // All instances share one 0.25 box geometry, so each scale is the original mesh size / 0.25. */}
+        <meshPhongMaterial shininess={100} color={"#ffffff"} />
+        {cubes.map((cube, i) => (
+          <Instance key={i} position={cube.position} scale={cube.scale} />
+        ))}
+      </Instances>
+    </group>
+    </Float>
+  )
+}
+
 
 
 interface SphereInstanceProps {
@@ -105,38 +142,5 @@ function SphereInstance({ position, scale, color, positionMultiplier, resetYPoin
 
   return <Instance ref={ref} position={position} scale={scale} color={color} />;
 }
-
-
-type CubesProps = {
-  position: [number, number, number]
-  scaleFactor: number
-  rotation?: number
-}
-
-function Cubes({ position, scaleFactor, rotation = 0 }: CubesProps) {
-  // All instances share one 0.25 box geometry, so each scale is the original mesh size / 0.25.
-  const cubes: { position: [number, number, number]; scale: number }[] = [
-    { position: [0, 4, 0], scale: 1 },
-    { position: [.25, 4, 0], scale: 1.5 },
-    { position: [-.4, 4, 0], scale: 1.85 },
-    { position: [-.4, 4, .25], scale: .9 },
-    { position: [0, 4.25, -.25], scale: 1.5 },
-  ]
-
-  return (
-    <Float floatingRange={[0, 0.12]} rotationIntensity={0} speed={5}>
-    <group position={position} scale={scaleFactor} rotation={[0, THREE.MathUtils.degToRad(rotation), 0]}>
-      <Instances>
-        <boxGeometry args={[.25, .25, .25]} />
-        <meshPhongMaterial shininess={100} color={"#ffffff"} />
-        {cubes.map((cube, i) => (
-          <Instance key={i} position={cube.position} scale={cube.scale} />
-        ))}
-      </Instances>
-    </group>
-    </Float>
-  )
-}
-
 
 export default SectionOne

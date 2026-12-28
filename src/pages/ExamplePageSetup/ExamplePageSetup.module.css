@@ -1,3 +1,88 @@
+.CoreContainer{
+  height: 100%;
+  overflow-y: auto; /* lets this page scroll */
+  background-color: #FDF5E9;
+}
+
+
 .SectionOneContainer{
   height: 100vh;
+  position: relative;
+  mask-image: /* blurs sides */
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.TextContainer{
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.05);
+  z-index: 2;
+}
+
+.TextContainer div{
+  display: grid;
+}
+
+.TextContainer h1{
+  grid-area: 1 / 1;
+  text-align: center;
+  user-select: none;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.6),   /* tight shadow: sharpens the letter edges */
+    0 0 24px rgba(0, 0, 0, 0.45);   /* soft glow: darkens the area behind the text */
+}
+
+.TextContainer span{
+  display: inline-block; /* required for words to move */
+}
+
+/* First title: drops in, waits, drops out */
+.FirstTitle span{ animation: dropInThenOut 3.5s both; }
+
+.FirstTitle span:nth-child(1){ animation-delay: 0.8s; }
+.FirstTitle span:nth-child(2){ animation-delay: 0.9s; }
+.FirstTitle span:nth-child(3){ animation-delay: 1.0s; }
+.FirstTitle span:nth-child(4){ animation-delay: 1.1s; }
+.FirstTitle span:nth-child(5){ animation-delay: 1.2s; }
+.FirstTitle span:nth-child(6){ animation-delay: 1.3s; }
+
+/* Second title: drops in after the first is gone */
+.SecondTitle span{ animation: dropIn 1s both; }
+
+.SecondTitle span:nth-child(1){ animation-delay: 4.8s; }
+.SecondTitle span:nth-child(2){ animation-delay: 4.9s; }
+
+@keyframes dropInThenOut{
+  0% { 
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  25%, 75% { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dropIn{
+  from { opacity: 0; transform: translateY(-100%); }
+}
+
+
+.SectionTwoContainer{
+  height: 100vh; /* was 100vw, which is based on screen width */
+  width: 100%;
+  color: black;  /* the global text color is nearly white */
+  
 }

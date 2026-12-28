@@ -28,10 +28,11 @@ function Scene(){
     { position: [0.25, 2.4, 0], scale: .8, color: "#e7d560", positionMultiplier: [0.05, 0.6, -0.6], resetYPoint: 12},
     { position: [0.25, 2.4, 0], scale: .6, color: "#e7d560", positionMultiplier: [0.07, 0.4, -0.6], resetYPoint: 12},
     { position: [-0.6, 2.2, 0], scale: .6, color: "#f39b4d", positionMultiplier: [0.05, 0.45, -0.6], resetYPoint: 12},
-    { position: [-0.6, 2.2, 0], scale: .5, color: "#f39b4d", positionMultiplier: [0.03, 0.38, -0.6], resetYPoint: 12},
-    { position: [1, 2.2, -1.1], scale: .5, color: "#a9698a", positionMultiplier: [0.03, 0.48, -0.6], resetYPoint: 12},
-    { position: [1, 2.2, -1.1], scale: .5, color: "#a9698a", positionMultiplier: [0.04, 0.6, -0.65], resetYPoint: 12},
-    { position: [1.5, 1.5, -0.95], scale: .5, color: "#ff364e", positionMultiplier: [0.05, 0.6, -0.6], resetYPoint: 12},
+    { position: [-0.6, 2.2, 0], scale: .4, color: "#f39b4d", positionMultiplier: [0.03, 0.38, -0.6], resetYPoint: 12},
+    { position: [-0.6, 2.2, 0], scale: .25, color: "#f39b4d", positionMultiplier: [0.03, 0.3, -0.65], resetYPoint: 12},
+    { position: [1, 2.2, -1.1], scale: .35, color: "#a9698a", positionMultiplier: [0.03, 0.48, -0.6], resetYPoint: 12},
+    { position: [1, 2.2, -1.1], scale: .4, color: "#a9698a", positionMultiplier: [0.04, 0.6, -0.65], resetYPoint: 12},
+    { position: [1.5, 1.5, -0.95], scale: .45, color: "#ff364e", positionMultiplier: [0.05, 0.6, -0.6], resetYPoint: 12},
 
   ]
 
@@ -82,10 +83,10 @@ function Scene(){
         rotation={[0, 0, 0]}
       />
       <Cubes position={[-1, 3, -3]} rotation={180} scaleFactor={.8}/>
-      <Cubes position={[0, 3, -4]} scaleFactor={.9}/>
-      <Cubes position={[-2, 4, -2]} rotation={180} scaleFactor={1}/>
+      <Cubes position={[0, 2, -4]} scaleFactor={.9}/>
+      <Cubes position={[-2, 4, -3]} rotation={180} scaleFactor={1}/>
       <Cubes position={[-0.5, 4, -2]} scaleFactor={.7}/>
-      <Cubes position={[1, 3, -2]} scaleFactor={.7}/>
+      <Cubes position={[1, 3, -2.5]} scaleFactor={.7}/>
       <Cubes position={[0.5, 3, -2]} scaleFactor={1}/>
 
     <Instances limit={spheres.length}>

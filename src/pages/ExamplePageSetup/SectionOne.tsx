@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Perf } from "r3f-webgpu-perf";
+// import { Perf } from "r3f-webgpu-perf";
 import { useGLTF, Instances, Instance, Float } from "@react-three/drei"
 // import { OrbitControls } from "@react-three/drei"
 import { ParkGLB } from "../../constants";
@@ -12,7 +12,7 @@ function SectionOne(){
   return(
     <Canvas camera={{ position: [0, 3, 4], rotation: [THREE.MathUtils.degToRad(25), 0, 0], fov: 35, near: 0.1, far: 100 }}>
       <color args={['#FDF5E9']} attach="background" /> {/* sets background color */}
-      <Perf position="top-left" showVRAM/>
+      {/* <Perf position="top-left" showVRAM/> */}
       <Scene/>
       {/* <OrbitControls/> */}
     </Canvas>

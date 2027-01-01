@@ -87,7 +87,8 @@ import TutorialModelOptimized from './assets/Day1_013_final_optimized.glb'
 import MountainsGLB from "./assets/mountains.glb"
 import BicycleGLB from "./assets/bicycle_final_optimized.glb"
 import ParkGLB from "./assets/SectionOne_final_optimized.glb"
+import MicroWaveGLB from "./assets/microwave.glb"
 
 
-export {MountainsGLB, TutorialModelOptimized, BicycleGLB, ParkGLB, TutorialModelGLB}
+export {MountainsGLB, TutorialModelOptimized, BicycleGLB, ParkGLB, TutorialModelGLB, MicroWaveGLB}
 

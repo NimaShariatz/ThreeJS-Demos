@@ -59,6 +59,7 @@
 
 .SecondTitle span:nth-child(1){ animation-delay: 4.8s; }
 .SecondTitle span:nth-child(2){ animation-delay: 4.9s; }
+.SecondTitle span:nth-child(3){ animation-delay: 5s; }
 
 @keyframes dropInThenOut{
   0% { 

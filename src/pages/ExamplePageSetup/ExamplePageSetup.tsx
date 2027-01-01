@@ -1,6 +1,7 @@
 import Menu from "../../components/menu/Menu"
 import SectionOne from "./SectionOne"
 import styles from "./ExamplePageSetup.module.css"
+import SectionTwo from "./SectionTwo"
 
 
 function ExamplePageSetup(){
@@ -17,14 +18,14 @@ function ExamplePageSetup(){
                 <span>The</span> <span>next</span> <span>generation</span> <span>in</span> <span>cycling</span> <span>substances</span>
               </h1>
               <h1 className={styles.SecondTitle}>
-                <span>Cheetah</span> <span>Blood</span>
+              <span>Radioactive</span> <span>Cheetah</span> <span>Blood</span>
               </h1>
             </div>
           </div>
         </div>
 
         <div className={styles.SectionTwoContainer}>
-          <p>asdasd</p>
+          <SectionTwo/>
         </div>
 
 

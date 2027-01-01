@@ -48,23 +48,24 @@ function Scene(){
       }
     })
 
-    gsap.to(camera.rotation, {
-      x:0,
-      y:0,
-      z:0,
+    const rotationTween = gsap.to(camera.rotation, {
+      x: 0, y: 0, z: 0,
       duration: 3,
       delay: 1,
       ease: "power1.inOut",
     })
 
-    gsap.to(camera.position, {
-      x:0,
-      y:1.5,
-      z:6,
+    const positionTween = gsap.to(camera.position, {
+      x: 0, y: 1.5, z: 6,
       duration: 5,
       delay: 1,
       ease: "power1.inOut",
     })
+
+    return () => {
+      rotationTween.kill()
+      positionTween.kill()
+    }
 
   }, [park.scene, camera])
 

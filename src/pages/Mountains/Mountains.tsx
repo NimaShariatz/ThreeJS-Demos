@@ -39,86 +39,90 @@ function Scene(){
 
   /* useEffect triggered on startup */
   useEffect(() => {
-    mountains.scene.traverse((child) => {
-      if (child instanceof THREE.Mesh) {
-        const original = child.material as THREE.MeshStandardMaterial
+    const ctx = gsap.context(() => { //will revert mountains to purple again on page change.
+      mountains.scene.traverse((child) => {
+        if (child instanceof THREE.Mesh) {
+          const original = child.material as THREE.MeshStandardMaterial
 
-        child.material = new THREE.MeshBasicMaterial({
-          color: original.color,
-          map: original.map,
-          // if the rest of the params are not given, default values are used. Which is fine.
-          // vertexColors: original.vertexColors,
-          // transparent: original.transparent,
-          // opacity: original.opacity,
-          // alphaTest: original.alphaTest,
-          // side: original.side,
-        })
-      }
-    })
+          child.material = new THREE.MeshBasicMaterial({
+            color: original.color,
+            map: original.map,
+            // if the rest of the params are not given, default values are used. Which is fine.
+            // vertexColors: original.vertexColors,
+            // transparent: original.transparent,
+            // opacity: original.opacity,
+            // alphaTest: original.alphaTest,
+            // side: original.side,
+          })
+        }
+      })
+    
 
-    gsap.to(camera.position, {
-      x: 3,
-      y: 0,
-      z: 0,
-      duration: 3,
-      delay: 0.8,
-      ease: "power1.inOut",
-      onUpdate: () => {
-        // Continuously point the camera at [x, y, z] cordinates as it moves
-        //camera.lookAt(mountainsGroup.current.position);
-        //camera.lookAt(0, 0, 0);
-      },
-    });
-
-    gsap.to(camera.rotation, {
-      x: 0,
-      y: THREE.MathUtils.degToRad(20),
-      z: 0,
-      duration: 3,
-      delay: 0.8,
-      ease: "power1.inOut",
-    });
-
-    if (scene.background instanceof THREE.Color) {
-      const targetBgColor = new THREE.Color('#cacced');
-      gsap.to(scene.background, {
-        r: targetBgColor.r,
-        g: targetBgColor.g,
-        b: targetBgColor.b,
-        duration: 1,
-        ease: 'power1.in',
-        delay: 3.8,
+      gsap.to(camera.position, {
+        x: 3,
+        y: 0,
+        z: 0,
+        duration: 3,
+        delay: 0.8,
+        ease: "power1.inOut",
+        onUpdate: () => {
+          // Continuously point the camera at [x, y, z] cordinates as it moves
+          //camera.lookAt(mountainsGroup.current.position);
+          //camera.lookAt(0, 0, 0);
+        },
       });
-    }//if
 
-    mountains.scene.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        const mesh = child as THREE.Mesh;
-        const targetColor = new THREE.Color();
+      gsap.to(camera.rotation, {
+        x: 0,
+        y: THREE.MathUtils.degToRad(20),
+        z: 0,
+        duration: 3,
+        delay: 0.8,
+        ease: "power1.inOut",
+      });
+      
 
-        if (mesh.name === 'mountain_1') targetColor.set('#6770f7');
-        else if (mesh.name === 'mountain_2') targetColor.set('#7981f4');
-        else if (mesh.name === 'mountain_3') targetColor.set('#8890f2');
-        else if (mesh.name === 'mountain_4') targetColor.set('#99a0ee');
-        else if (mesh.name === 'mountain_5') targetColor.set('#abb1ed');
-
-        const material = mesh.material as THREE.MeshBasicMaterial;
-        if (material && material.color) {
-          gsap.to(material.color, {
-            r: targetColor.r,
-            g: targetColor.g,
-            b: targetColor.b,
-            duration: 1,
-            ease: 'power1.in',
-            delay: 3.8,
-            onComplete: () => {
-              //when done, run the following. eg set a useState() to true...
-            }
-          });
-        }//if
+      if (scene.background instanceof THREE.Color) {
+        const targetBgColor = new THREE.Color('#cacced');
+        gsap.to(scene.background, {
+          r: targetBgColor.r,
+          g: targetBgColor.g,
+          b: targetBgColor.b,
+          duration: 1,
+          ease: 'power1.in',
+          delay: 3.8,
+        });
       }//if
-    });//for
 
+      mountains.scene.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          const targetColor = new THREE.Color();
+
+          if (mesh.name === 'mountain_1') targetColor.set('#6770f7');
+          else if (mesh.name === 'mountain_2') targetColor.set('#7981f4');
+          else if (mesh.name === 'mountain_3') targetColor.set('#8890f2');
+          else if (mesh.name === 'mountain_4') targetColor.set('#99a0ee');
+          else if (mesh.name === 'mountain_5') targetColor.set('#abb1ed');
+
+          const material = mesh.material as THREE.MeshBasicMaterial;
+          if (material && material.color) {
+            gsap.to(material.color, {
+              r: targetColor.r,
+              g: targetColor.g,
+              b: targetColor.b,
+              duration: 1,
+              ease: 'power1.in',
+              delay: 3.8,
+              onComplete: () => {
+                //when done, run the following. eg set a useState() to true...
+              }
+            });
+          }//if
+        }//if
+      });//for
+    })
+    return () => ctx.revert() //will revert mountains to purple again on page change.
   }, [mountains.scene, camera, scene.background])
 
   return(

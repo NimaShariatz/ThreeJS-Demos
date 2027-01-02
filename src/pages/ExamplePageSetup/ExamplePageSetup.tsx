@@ -3,6 +3,7 @@ import SectionOne from "./SectionOne"
 import styles from "./ExamplePageSetup.module.css"
 import SectionTwo from "./SectionTwo"
 import { useEffect, useRef, useState } from "react"
+import SectionThree from "./SectionThree"
 
 
 function ExamplePageSetup(){
@@ -47,10 +48,21 @@ function ExamplePageSetup(){
         </div>
 
         <div ref={sectionTwoRef} className={styles.SectionTwoContainer}>
+          {playSectionTwo && 
+          <div className={styles.SectionTwoTextContainer}>
+            <div>
+              <h2>3.6 roentgens. Not great, not terrible</h2>
+              <h6>Following Sam Raimi Spiderman rules, we place our cheetahs in a room full of kitchen microwaves set to 99:99.</h6>
+            </div>
+          </div>
+          }
           <SectionTwo play={playSectionTwo}/>
         </div>
 
 
+        <div className={styles.SectionThreeContainer}>
+          <SectionThree/>
+        </div>
 
       </div>
     </>
